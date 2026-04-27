@@ -3973,7 +3973,7 @@ class Scheduler:
         # fallback_random=False can also match eager.
         if not config.fallback_random:
             return
-        random_nodes = []
+        random_nodes: list[BaseSchedulerNode] = []
         for n in self.nodes:
             if isinstance(n, FusedSchedulerNode):
                 if any(self._is_random_node(sn) for sn in n.snodes):
